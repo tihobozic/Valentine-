@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be My Valentine?</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: radial-gradient(circle, #ffccd5, #ff3366);
+        overflow: hidden;
+        text-align: center;
+        color: #fff;
+    }
+
+    h1 {
+        font-size: 3em;
+        margin-bottom: 30px;
+        text-shadow: 0 0 20px #ff66aa, 0 0 40px #ff66aa;
+        animation: glow 1.5s infinite alternate;
+    }
+
+    @keyframes glow {
+        from { text-shadow: 0 0 20px #ff66aa, 0 0 40px #ff66aa; }
+        to { text-shadow: 0 0 40px #ff99cc, 0 0 80px #ff99cc; }
+    }
+
+    .buttons {
+        display: flex;
+        gap: 50px;
+        justify-content: center;
+    }
+
+    button {
+        padding: 20px 40px;
+        font-size: 1.5em;
+        border: none;
+        border-radius: 15px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    .yes {
+        background: linear-gradient(45deg, #ff3366, #ff6699);
+        color: #fff;
+    }
+
+    .yes:hover {
+        transform: scale(1.2);
+        box-shadow: 0 0 20px #fff;
+    }
+
+    .no {
+        background: #999;
+        color: #fff;
+        position: relative;
+    }
+
+    .no:hover {
+        transform: translateX(120px) translateY(-30px);
+    }
+
+    .heart, .spark, .confetti {
+        position: absolute;
+        font-size: 2em;
+        animation: floatUp 4s linear infinite;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+        100% { transform: translateY(-800px) rotate(360deg); opacity: 0; }
+    }
+</style>
+</head>
+<body>
+
+<h1>💖 Will you be my Valentine? 💖</h1>
+<div class="buttons">
+    <button class="yes" onclick="sayYes()">YES!</button>
+    <button class="no" onclick="sayNo()">NO...</button>
+</div>
+
+<script>
+function sayYes() {
+    document.body.innerHTML = '<h1>💖 Yay! You said YES! 💖</h1>';
+    spawnHearts();
+    spawnConfetti();
+}
+
+function sayNo() {
+    alert("Oops, try pressing YES instead 😉");
+}
+
+function spawnHearts() {
+    for(let i=0; i<60; i++){
+        let heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.style.left = Math.random() * window.innerWidth + 'px';
+        heart.style.fontSize = (15 + Math.random() * 30) + 'px';
+        heart.style.color = `hsl(${Math.random()*360}, 100%, 70%)`;
+        heart.innerText = '💖';
+        document.body.appendChild(heart);
+    }
+}
+
+function spawnConfetti() {
+    for(let i=0; i<100; i++){
+        let confetti = document.createElement('div');
+        confetti.classList.add('confetti');
+        confetti.style.left = Math.random() * window.innerWidth + 'px';
+        confetti.style.top = Math.random() * window.innerHeight + 'px';
+        confetti.style.fontSize = (10 + Math.random() * 20) + 'px';
+        const colors = ['💛','💚','💙','💜','🧡','❤️'];
+        confetti.innerText = colors[Math.floor(Math.random()*colors.length)];
+        confetti.style.animation = `fall ${2 + Math.random()*2}s linear forwards`;
+        document.body.appendChild(confetti);
+    }
+}
+
+const style = document.createElement('style');
+style.innerHTML = `
+@keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(800px) rotate(360deg); opacity: 0; }
+}`;
+document.head.appendChild(style);
+</script>
+
+</body>
+</html>
